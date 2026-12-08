@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nursing With You - Hemşirelik öğrencileri ve sağlık profesyonelleri için eğitim ve öğrenme platformu.">
+<title>Nursing With You | Nursing Education</title>
+
+<style>
+:root {
+  --navy: #17365d;
+  --blue: #397bb5;
+  --light: #eaf3fa;
+  --pale: #f5f8fb;
+  --text: #25364a;
+  --muted: #718096;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid #e8edf2;
+  background: white;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--navy);
+  letter-spacing: -0.7px;
+}
+
+.logo span { color: var(--blue); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--blue); }
+
+.lang {
+  border: 1px solid #dce5ed;
+  background: white;
+  padding: 8px 13px;
+  border-radius: 7px;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(115deg, #f1f7fc, #e6f1fa);
+  padding: 85px 9%;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: #60748a;
+  max-width: 510px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 7px;
+  font-weight: 650;
+  font-size: 14px;
+  margin-top: 17px;
+}
+
+.primary-btn:hover { background: var(--blue); }
+
+.hero-art {
+  background: white;
+  border-radius: 22px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 45px #17365d12;
+  padding: 30px;
+}
+
+.medical-symbol {
+  font-size: 100px;
+  color: var(--blue);
+  line-height: 1.2;
+}
+
+.hero-art strong {
+  color: var(--navy);
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.hero-art small {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+section { padding: 75px 8%; }
+
+.section-heading { margin-bottom: 32px; }
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.category {
+  border: 1px solid #e6edf3;
+  border-radius: 12px;
+  padding: 25px;
+  background: white;
+  transition: 0.2s;
+}
+
+.category:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #17365d12;
+  border-color: #c3d9ec;
+}
+
+.category-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 22px;
+  margin-bottom: 17px;
+}
+
+.category h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.category p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.about {
+  background: var(--pale);
+  text-align: center;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 15px auto;
+  color: #65778a;
+  font-size: 15px;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.article {
+  background: var(--pale);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e9eef3;
+}
+
+.article span {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.article h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 12px 0 7px;
+}
+
+.article p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 35px 8%;
+  text-align: center;
+}
+
+footer p {
+  color: #c4d5e6;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 0 5%;
+    height: 68px;
+  }
+
+  nav { gap: 12px; }
+  nav a { display: none; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 7%;
+  }
+
+  .hero-art { min-height: 190px; }
+  .medical-symbol { font-size: 70px; }
+
+  section { padding: 55px 6%; }
+
+  .categories, .articles {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Nursing <span>With You.</span></div>
+  <nav>
+    <a href="#home" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+    <a href="#categories" data-tr="Kategoriler" data-en="Categories">Kategoriler</a>
+    <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div>
+    <div class="eyebrow" data-tr="HEMŞİRELİK EĞİTİM PLATFORMU"
+    data-en="NURSING EDUCATION PLATFORM">
+      HEMŞİRELİK EĞİTİM PLATFORMU
+    </div>
+
+    <h1>Learn. Care. Grow. Together.</h1>
+
+    <p data-tr="Hemşireliği birlikte öğrenmek, bilgimizi paylaşmak ve mesleki yolculuğumuzda gelişmek için buradayız."
+    data-en="A space to learn nursing, share knowledge and grow throughout our professional journey.">
+      Hemşireliği birlikte öğrenmek, bilgimizi paylaşmak ve
+      mesleki yolculuğumuzda gelişmek için buradayız.
+    </p>
+
+    <a class="primary-btn" href="#categories"
+    data-tr="Keşfet →" data-en="Explore →">Keşfet →</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="medical-symbol">✚</div>
+    <strong>Nursing With You</strong>
+    <small>Learning Together</small>
+  </div>
+</div>
+
+<section id="categories">
+  <div class="section-heading">
+    <div class="eyebrow" data-tr="ÖĞRENME ALANLARI"
+    data-en="LEARNING AREAS">ÖĞRENME ALANLARI</div>
+
+    <h2>Explore Nursing</h2>
+
+    <p data-tr="Hemşireliğin farklı alanlarını birlikte keşfedelim."
+    data-en="Explore different areas of nursing with us.">
+      Hemşireliğin farklı alanlarını birlikte keşfedelim.
+    </p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category">
+      <div class="category-icon">♡</div>
+      <h3>Nursing Fundamentals</h3>
+      <p data-tr="Hemşirelik esasları, hasta değerlendirmesi ve temel bakım."
+      data-en="Nursing principles, patient assessment and basic care.">
+        Hemşirelik esasları, hasta değerlendirmesi ve temel bakım.
+      </p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">⌬</div>
+      <h3>Anatomy & Physiology</h3>
+      <p data-tr="İnsan vücudunun sistemlerini ve işleyişini keşfet."
+      data-en="Explore the systems and functions of the human body.">
+        İnsan vücudunun sistemlerini ve işleyişini keşfet.
+      </p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">✚</div>
+      <h3>Pharmacology</h3>
+      <p data-tr="İlaç grupları, etki mekanizmaları ve farmakoloji."
+      data-en="Drug classes, mechanisms of action and pharmacology.">
+        İlaç grupları, etki mekanizmaları ve farmakoloji.
+      </p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">⌕</div>
+      <h3>Clinical Nursing</h3>
+      <p data-tr="Klinik uygulamalar, vakalar ve hemşirelik girişimleri."
+      data-en="Clinical practice, case studies and nursing interventions.">
+        Klinik uygulamalar, vakalar ve hemşirelik girişimleri.
+      </p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">文</div>
+      <h3>Medical English</h3>
+      <p data-tr="Tıbbi terminoloji ve İngilizce klinik ifadeler."
+      data-en="Medical terminology and clinical English expressions.">
+        Tıbbi terminoloji ve İngilizce klinik ifadeler.
+      </p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">◎</div>
+      <h3>NCLEX Corner</h3>
+      <p data-tr="Klinik düşünme, sınav soruları ve açıklamalı çözümler."
+      data-en="Clinical reasoning, exam questions and explanations.">
+        Klinik düşünme, sınav soruları ve açıklamalı çözümler.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow" data-tr="BİZ KİMİZ?" data-en="WHO WE ARE">
+    BİZ KİMİZ?
+  </div>
+
+  <h2 style="color:#17365d">
+    A space for learning, sharing and growing.
+  </h2>
+
+  <p data-tr="Nursing With You, hemşirelik öğrencilerinin ve sağlık alanına ilgi duyan herkesin birlikte öğrenebileceği, bilgilerini geliştirebileceği ve mesleki yolculuklarını paylaşabileceği bağımsız bir eğitim projesidir."
+  data-en="Nursing With You is an independent educational project where nursing students and anyone interested in healthcare can learn, develop their knowledge and share their professional journey.">
+    Nursing With You, hemşirelik öğrencilerinin ve sağlık alanına
+    ilgi duyan herkesin birlikte öğrenebileceği, bilgilerini
+    geliştirebileceği ve mesleki yolculuklarını paylaşabileceği
+    bağımsız bir eğitim projesidir.
+  </p>
+</section>
+
+<section id="articles">
+  <div class="section-heading">
+    <div class="eyebrow" data-tr="YAYINLAR" data-en="PUBLICATIONS">
+      YAYINLAR
+    </div>
+    <h2>Latest Articles</h2>
+    <p data-tr="İlk eğitim içeriklerimiz yakında burada olacak."
+    data-en="Our first educational articles will be here soon.">
+      İlk eğitim içeriklerimiz yakında burada olacak.
+    </p>
+  </div>
+
+  <div class="articles">
+    <div class="article">
+      <span>01 / NURSING</span>
+      <h3>Coming Soon</h3>
+      <p data-tr="İlk hemşirelik içeriklerimiz hazırlanıyor."
+      data-en="Our first nursing resources are in preparation.">
+        İlk hemşirelik içeriklerimiz hazırlanıyor.
+      </p>
+    </div>
+
+    <div class="article">
+      <span>02 / SCIENCE</span>
+      <h3>Coming Soon</h3>
+      <p data-tr="Anatomi ve fizyoloji içerikleri yakında."
+      data-en="Anatomy and physiology resources coming soon.">
+        Anatomi ve fizyoloji içerikleri yakında.
+      </p>
+    </div>
+
+    <div class="article">
+      <span>03 / LEARNING</span>
+      <h3>Coming Soon</h3>
+      <p data-tr="Medical English ve NCLEX içerikleri yakında."
+      data-en="Medical English and NCLEX resources coming soon.">
+        Medical English ve NCLEX içerikleri yakında.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">Nursing With You.</div>
+  <p>Learning, Sharing & Growing Together.</p>
+  <p>© 2026 Nursing With You. Educational purposes only.</p>
+</footer>
+
+<script>
+let currentLanguage = "tr";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "tr" ? "en" : "tr";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-tr]").forEach(element => {
+    element.textContent = element.getAttribute(
+      "data-" + currentLanguage
+    );
+  });
+
+  document.querySelector(".lang").textContent =
+    currentLanguage === "tr" ? "EN" : "TR";
+}
+</script>
+
+</body>
+</html>
