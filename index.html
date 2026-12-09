@@ -44,34 +44,6 @@
 
 * { box-sizing: border-box; }
 
-<script>
-const searchInput = document.getElementById("siteSearch");
-const searchMessage = document.getElementById("searchMessage");
-
-searchInput.addEventListener("input", function () {
-  const query = this.value.toLowerCase().trim();
-  const categories = document.querySelectorAll(".categories .category");
-  let found = 0;
-
-  categories.forEach(category => {
-    const text = category.textContent.toLowerCase();
-    const match = text.includes(query);
-
-    category.style.display = match ? "" : "none";
-
-    if (match) found++;
-  });
-
-  if (query === "") {
-    searchMessage.textContent = "";
-  } else if (found === 0) {
-    searchMessage.textContent = "No results found.";
-  } else {
-    searchMessage.textContent = found + " result(s) found.";
-  }
-});
-</script>
-  
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -548,7 +520,32 @@ function toggleLanguage() {
   document.querySelector(".lang").textContent =
     currentLanguage === "tr" ? "EN" : "TR";
 }
-</script>
+<script>
+const searchInput = document.getElementById("siteSearch");
+const searchMessage = document.getElementById("searchMessage");
 
+searchInput.addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+  const categories = document.querySelectorAll(".categories .category");
+  let found = 0;
+
+  categories.forEach(category => {
+    const text = category.textContent.toLowerCase();
+    const match = text.includes(query);
+
+    category.style.display = match ? "" : "none";
+
+    if (match) found++;
+  });
+
+  if (query === "") {
+    searchMessage.textContent = "";
+  } else if (found === 0) {
+    searchMessage.textContent = "No results found.";
+  } else {
+    searchMessage.textContent = found + " result(s) found.";
+  }
+});
+</script>
 </body>
 </html>
