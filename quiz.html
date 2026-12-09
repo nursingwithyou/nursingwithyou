@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Quiz | Nursing With You</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 30px 18px;
+  font-family: Arial, sans-serif;
+  background: #f5f8fb;
+  color: #25364a;
+}
+
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #17365d12;
+}
+
+h1, h2 {
+  color: #17365d;
+}
+
+.label {
+  color: #397bb5;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.question {
+  margin-top: 25px;
+  line-height: 1.7;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #dce5ed;
+  border-radius: 9px;
+  background: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #eaf3fa;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+#check {
+  background: #17365d;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#result {
+  margin-top: 22px;
+  line-height: 1.7;
+}
+
+.back {
+  color: #397bb5;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="back">← Ana Sayfa</a>
+
+<p class="label">QUICK QUIZ · BEGINNER LEVEL</p>
+
+<h1>Vital Signs – Yaşam Bulguları</h1>
+
+<h2>Soru 1 / Question 1</h2>
+
+<div class="question">
+<strong>Türkçe:</strong>
+<p>Bir hastanın tansiyonu 85/55 mmHg ölçülüyor. Hasta ayrıca baş dönmesi ve halsizlik yaşıyor.</p>
+
+<p>Hemşirenin öncelikli yaklaşımı ne olmalıdır?</p>
+
+<hr>
+
+<strong>English:</strong>
+<p>A patient's blood pressure is 85/55 mmHg. The patient also reports dizziness and weakness.</p>
+
+<p>What should the nurse do first?</p>
+</div>
+
+<div id="options">
+<button class="option" onclick="selectAnswer('A')">
+A) Hastanın yavaşça yürümesini sağlamak. / Encourage the patient to walk slowly.
+</button>
+
+<button class="option" onclick="selectAnswer('B')">
+B) Hastayı güvenli şekilde yatırmak ve durumunu değerlendirmek. / Assist the patient to lie down safely and assess their condition.
+</button>
+
+<button class="option" onclick="selectAnswer('C')">
+C) Antihipertansif ilaç vermek. / Give an antihypertensive medication.
+</button>
+
+<button class="option" onclick="selectAnswer('D')">
+D) Tansiyonu iki saat sonra tekrar ölçmek. / Recheck the blood pressure after two hours.
+</button>
+</div>
+
+<button id="check" onclick="checkAnswer()">Cevabı Kontrol Et / Check Answer</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+let selected = "";
+
+function selectAnswer(answer) {
+  selected = answer;
+
+  document.querySelectorAll(".option").forEach(button => {
+    button.style.borderColor = "#dce5ed";
+    button.style.background = "white";
+  });
+
+  event.currentTarget.style.borderColor = "#397bb5";
+  event.currentTarget.style.background = "#eaf3fa";
+}
+
+function checkAnswer() {
+  const result = document.getElementById("result");
+
+  if (!selected) {
+    result.innerHTML = "Lütfen bir seçenek işaretle. / Please select an answer.";
+    return;
+  }
+
+  if (selected === "B") {
+    result.innerHTML = `
+      <h3 style="color:green;">Doğru cevap! / Correct Answer!</h3>
+      <p>Hastanın güvenli şekilde yatırılması düşme riskini azaltır. Hemşire hastanın bilinç durumunu ve yaşam bulgularını değerlendirmeli, gerekli yardımı çağırmalı ve kurum protokolüne göre hareket etmelidir.</p>
+    `;
+  } else {
+    result.innerHTML = `
+      <h3 style="color:#c0392b;">Yanlış cevap. / Incorrect Answer.</h3>
+      <p>Doğru cevap: B</p>
+      <p>Hastanın baş dönmesi ve düşük tansiyonu düşme riskini artırır. Öncelikle güvenliği sağlanmalı ve hasta değerlendirilmelidir.</p>
+    `;
+  }
+
+  document.getElementById("check").disabled = true;
+  document.querySelectorAll(".option").forEach(button => {
+    button.disabled = true;
+  });
+}
+</script>
+
+</body>
+</html>
